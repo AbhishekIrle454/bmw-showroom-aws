@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW India Showroom | Sheer Driving Pleasure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- M-Sport Tri-Color Top Accent Bar -->
+  <div class="m-stripe">
+    <span class="m-light-blue"></span>
+    <span class="m-dark-blue"></span>
+    <span class="m-red"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <div class="bmw-roundel">
+          <span>BMW</span>
+        </div>
+        <div class="brand-text">
+          <strong>BMW SHOWROOM</strong>
+          <small>M-PERFORMANCE &amp; LUXURY</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#models">Models</a>
+        <a href="#enquiry-section">Book Test Drive</a>
+        <button id="openAdminBtn" class="btn-admin-tab">
+          <span class="live-dot"></span> Showroom Enquiries (DB Live)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="m-badge">
+        <span class="m-bars"><i></i><i></i><i></i></span> OFFICIAL DIGITAL SHOWROOM • INDIA
+      </div>
+      <h1>Sheer Driving Pleasure — Explore the BMW Lineup</h1>
+      <p>
+        Experience precision German engineering, exhilarating M-Performance dynamics, and next-generation all-electric luxury.
+      </p>
+      <div class="hero-actions">
+        <a href="#enquiry-section" class="btn-primary">Book a Private Test Drive</a>
+        <a href="#models" class="btn-secondary">Explore Fleet</a>
+      </div>
+
+      <!-- Quick Filter Bar -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="All">All Models</button>
+        <button class="filter-btn" data-filter="Sedan">Sedan</button>
+        <button class="filter-btn" data-filter="SUV / X-Series">SUV / X-Series</button>
+        <button class="filter-btn" data-filter="M-Performance">M-Performance</button>
+        <button class="filter-btn" data-filter="Electric / i-Series">Electric / i-Series</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BMW Car Showcase Grid -->
+  <section id="models" class="showcase-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">THE FLEET</span>
+          <h2>Iconic BMW Lineup</h2>
+        </div>
+        <p class="price-note">*All prices listed are Ex-Showroom India</p>
+      </div>
+
+      <div id="carsGrid" class="cars-grid">
+        <!-- Populated dynamically via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Enquiry Form Section -->
+  <section id="enquiry-section" class="enquiry-section">
+    <div class="container">
+      <div class="enquiry-wrapper glass-card">
+        <div class="enquiry-info">
+          <span class="eyebrow">CONCIERGE DESK</span>
+          <h2>Request a Callback or Test Drive</h2>
+          <p>
+            Connect with a certified BMW Product Genius for personalized on-road quotes, tailored BMW Financial Services EMI plans, or a doorstep test drive.
+          </p>
+          <ul class="perks-list">
+            <li><strong>Instant Priority Allocation</strong> across Nashik, Pune, Mumbai, Delhi &amp; Bengaluru</li>
+            <li><strong>Bespoke Finance &amp; Lease</strong> plans via BMW India Financial Services</li>
+            <li><strong>Doorstep Test Drive</strong> arranged at your preferred schedule</li>
+          </ul>
+        </div>
+
+        <form id="enquiryForm" class="enquiry-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="full_name" placeholder="e.g. Abhishek Irle" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="abhishek@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Mobile Number (10-digit India) *</label>
+              <input type="tel" id="phone" name="phone" maxlength="10" placeholder="9876543210" required />
+            </div>
+            <div class="form-group">
+              <label for="city">Preferred City *</label>
+              <select id="city" name="city" required>
+                <option value="Nashik">Nashik</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="carModel">Select BMW Model *</label>
+              <select id="carModel" name="model" required>
+                <option value="">-- Choose a BMW Model --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="enquiryType">Enquiry Type *</label>
+              <select id="enquiryType" name="enquiry_type" required>
+                <option value="Book a Test Drive">Book a Test Drive</option>
+                <option value="Request On-Road Price Quote">Request On-Road Price Quote</option>
+                <option value="Finance & EMI Details">Finance &amp; EMI Details</option>
+                <option value="Callback Request">Callback Request</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="timeline">Preferred Purchase Timeline *</label>
+            <select id="timeline" name="timeline" required>
+              <option value="Immediate">Immediate</option>
+              <option value="Within 1 Month">Within 1 Month</option>
+              <option value="1-3 Months">1-3 Months</option>
+              <option value="Just Exploring">Just Exploring</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Additional Message (Optional)</label>
+            <textarea id="message" name="message" rows="3" placeholder="Any specific variant, color preference, or trade-in details..."></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary btn-full">
+            Submit Showroom Enquiry
+          </button>
+
+          <!-- Confirmation Banner -->
+          <div id="confirmationBanner" class="confirmation-banner hidden"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin / Live DB Enquiries Modal -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-box glass-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">AWS RDS POSTGRESQL LIVE STREAM</span>
+          <h3>Showroom Enquiries Dashboard</h3>
+        </div>
+        <button id="closeAdminBtn" class="btn-close">&times;</button>
+      </div>
+
+      <!-- Passcode Gate -->
+      <div id="passcodeGate" class="passcode-gate">
+        <p>Enter Showroom Manager Passcode to access live database records:</p>
+        <div class="passcode-row">
+          <input type="password" id="adminPasscode" placeholder="Enter passcode " />
+          <button id="unlockAdminBtn" class="btn-primary">Unlock Live DB</button>
+        </div>
+        <small id="passcodeError" class="error-text"></small>
+      </div>
+
+      <!-- Live Enquiries Table -->
+      <div id="adminDashboardContent" class="admin-content hidden">
+        <div class="admin-toolbar">
+          <span id="leadCount" class="lead-badge">0 Total Leads</span>
+          <button id="refreshLeadsBtn" class="btn-secondary btn-sm">Refresh DB</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Customer</th>
+                <th>Contact &amp; City</th>
+                <th>Model &amp; Type</th>
+                <th>Timeline</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <!-- Rows injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 BMW Digital Showroom Experience. Built with Node.js, Express &amp; PostgreSQL.</p>
+      <span id="dbStatusBadge" class="db-pill">Checking DB...</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
