@@ -7,6 +7,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+// CloudWatch Live Request Logger
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
+  }
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // PostgreSQL Pool Configuration (Supports Local & AWS RDS with SSL)
@@ -234,6 +242,7 @@ app.post('/api/enquiries', async (req, res) => {
     ];
 
     const result = await pool.query(query, values);
+    console.log(`🚗 NEW BMW ENQUIRY [${enquiryRef}] | Customer: ${full_name.trim()} | Model: ${model.trim()} | City: ${city.trim()}`);
     res.status(201).json({
       message: 'Enquiry registered successfully!',
       enquiry: result.rows[0]
